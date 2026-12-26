@@ -39,6 +39,9 @@ services:
       CONTROL_PLANE_API_KEY: ${CONTROL_PLANE_API_KEY}
       CONTROL_PLANE_TUNNEL_ID: ${CONTROL_PLANE_TUNNEL_ID}
       MCP_SERVER_URL: http://mim-moodle-mcp:8000/mcp
+      # Wait for mim-moodle-mcp on host reboot when Docker starts both containers in parallel.
+      MCP_STARTUP_WAIT_TIMEOUT: 60s
+      MCP_OAUTH_DISCOVERY: disabled
       LOG_LEVEL: info
       LOG_FORMAT: json
       HEALTH_LISTEN_ADDR: :8080
